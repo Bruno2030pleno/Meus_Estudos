@@ -30,8 +30,7 @@ class Arquivo:
         else:
             with open(self.nome_arquivo, 'w', encoding='utf-8') as arquivojson:
                 json.dump(self.conteudo, arquivojson)
-                print('arquivo criado')  
-         
+                  
 arquivo = Arquivo('jsodn.json', 'bruno') 
 txt = Arquivo('NOME.txt', 'BRdUNO')
 txt.cria_arquivo_TXT()  
