@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuvem - Download de Arquivos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Nuvem</h1>
+        <p>Digite o nome do arquivo para baixar.</p>
+
+        <div class="busca">
+            <input type="text" id="nomeArquivo" placeholder="Ex: teste.txt">
+            <button id="botaoBuscar">Buscar</button>
+        </div>
+
+        <p id="mensagem"></p>
+
+        <p class="api">
+            Endereço da API:
+            <input type="text" id="urlApi" value="http://127.0.0.1:8000">
+        </p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

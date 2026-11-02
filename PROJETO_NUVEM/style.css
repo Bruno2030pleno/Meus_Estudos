@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    margin: 0;
+    padding: 40px 16px;
+    color: #222;
+}
+
+.container {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    color: #1f4e79;
+}
+
+.busca {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.busca input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.busca button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1f4e79;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.busca button:hover {
+    background: #163a5a;
+}
+
+#mensagem {
+    min-height: 24px;
+    font-weight: bold;
+}
+
+#mensagem.erro {
+    color: #b00020;
+}
+
+#mensagem.sucesso {
+    color: #1e7e34;
+}
+
+.api {
+    font-size: 13px;
+    color: #666;
+}
+
+.api input {
+    width: 60%;
+    padding: 4px;
+}
