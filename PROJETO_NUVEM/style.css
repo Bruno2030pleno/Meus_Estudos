@@ -1,72 +1,252 @@
+:root {
+    --roxo: #6C5CE7;
+    --roxo-escuro: #5541D6;
+    --azul-ceu: #00B4D8;
+    --menta: #06D6A0;
+    --coral: #EF476F;
+    --texto: #2D2A4A;
+    --texto-suave: #6B6890;
+    --card: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f2f4f7;
+    font-family: 'Nunito Sans', Arial, sans-serif;
+    background: linear-gradient(160deg, #EAF2FF 0%, #F3EEFF 55%, #FFF0F6 100%);
+    min-height: 100vh;
     margin: 0;
-    padding: 40px 16px;
-    color: #222;
+    padding: 48px 16px;
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
 }
 
 .container {
-    max-width: 520px;
-    margin: 0 auto;
-    background: #fff;
-    padding: 28px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    max-width: 480px;
+    width: 100%;
+    background: var(--card);
+    padding: 36px 32px 28px;
+    border-radius: 24px;
+    box-shadow: 0 20px 45px -15px rgba(108, 92, 231, 0.25);
+    text-align: center;
+    position: relative;
+}
+
+.selo-nuvem {
+    width: 56px;
+    height: 40px;
+    margin: 0 auto 8px;
+    color: var(--azul-ceu);
+}
+
+.selo-nuvem svg {
+    width: 100%;
+    height: 100%;
 }
 
 h1 {
-    margin-top: 0;
-    color: #1f4e79;
+    font-family: 'Baloo 2', 'Nunito Sans', sans-serif;
+    font-size: 30px;
+    margin: 0 0 4px;
+    color: var(--roxo-escuro);
+}
+
+.subtitulo {
+    margin: 0 0 24px;
+    color: var(--texto-suave);
+    font-size: 15px;
 }
 
 .busca {
     display: flex;
-    gap: 8px;
-    margin: 16px 0;
+    gap: 10px;
+    text-align: left;
 }
 
-.busca input {
+.campo-com-icone {
+    position: relative;
     flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+}
+
+.icone-campo {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--texto-suave);
+    pointer-events: none;
+}
+
+.busca input[type="text"]#nomeArquivo {
+    width: 100%;
+    padding: 13px 14px 13px 40px;
+    border: 2px solid #E3E1F5;
+    border-radius: 14px;
     font-size: 15px;
+    font-family: inherit;
+    color: var(--texto);
+    transition: border-color 0.15s ease;
+}
+
+.busca input[type="text"]#nomeArquivo:focus {
+    outline: none;
+    border-color: var(--roxo);
 }
 
 .busca button {
-    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 20px;
     border: none;
-    border-radius: 6px;
-    background: #1f4e79;
+    border-radius: 14px;
+    background: var(--roxo);
     color: #fff;
     font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
     cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.busca button svg {
+    width: 16px;
+    height: 16px;
 }
 
 .busca button:hover {
-    background: #163a5a;
+    background: var(--roxo-escuro);
+}
+
+.busca button:active {
+    transform: scale(0.97);
 }
 
 #mensagem {
-    min-height: 24px;
-    font-weight: bold;
+    min-height: 22px;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 18px 0 0;
 }
 
 #mensagem.erro {
-    color: #b00020;
+    color: var(--coral);
 }
 
 #mensagem.sucesso {
-    color: #1e7e34;
+    color: var(--menta);
 }
 
-.api {
-    font-size: 13px;
-    color: #666;
+.secao {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #EDEBF7;
+    text-align: left;
 }
 
-.api input {
-    width: 60%;
-    padding: 4px;
+.secao:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.secao h2 {
+    font-size: 16px;
+    margin: 0 0 12px;
+    color: var(--roxo-escuro);
+}
+
+.secao input[type="text"],
+.secao textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid #E3E1F5;
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--texto);
+    margin-bottom: 10px;
+}
+
+.secao textarea {
+    resize: vertical;
+}
+
+.busca input[type="text"]#nomeArquivo {
+    margin-bottom: 0;
+}
+
+.secao input[type="text"]:focus,
+.secao textarea:focus {
+    outline: none;
+    border-color: var(--roxo);
+}
+
+.secao > button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    background: var(--roxo);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.secao > button:hover {
+    background: var(--roxo-escuro);
+}
+
+#listaArquivos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#listaArquivos button {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border: 2px solid #E3E1F5;
+    border-radius: 12px;
+    background: #FAFAFE;
+    color: var(--texto);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#listaArquivos button:hover {
+    border-color: var(--roxo);
+}
+
+#listaVazia {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin: 0;
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 28px 20px 24px;
+    }
+
+    .busca {
+        flex-direction: column;
+    }
+
+    .busca button {
+        padding: 13px;
+        justify-content: center;
+    }
 }

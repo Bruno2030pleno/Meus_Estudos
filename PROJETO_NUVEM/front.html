@@ -3,25 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuvem - Download de Arquivos</title>
+    <title>Nuvem - Arquivos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main class="container">
-        <h1>Nuvem</h1>
-        <p>Digite o nome do arquivo para baixar.</p>
-
-        <div class="busca">
-            <input type="text" id="nomeArquivo" placeholder="Ex: teste.txt">
-            <button id="botaoBuscar">Buscar</button>
+        <div class="selo-nuvem" aria-hidden="true">
+            <svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 30 C9 30 3 23 3 16 C3 9 9 3 17 3 C21 -2 31 -2 36 4 C45 2 54 8 54 17 C61 17 61 30 53 30 Z" fill="currentColor"/>
+            </svg>
         </div>
 
-        <p id="mensagem"></p>
+        <h1>Nuvem</h1>
+        <p class="subtitulo">Envie, busque e baixe seus arquivos de texto.</p>
 
-        <p class="api">
-            Endereço da API:
-            <input type="text" id="urlApi" value="http://127.0.0.1:8000">
-        </p>
+        <section class="secao" aria-label="Buscar arquivo">
+            <div class="busca">
+                <div class="campo-com-icone">
+                    <svg class="icone-campo" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="nomeArquivo" placeholder="Ex: teste.txt" autocomplete="off">
+                </div>
+                <button type="button" id="botaoBuscar">
+                    <span>Buscar</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 4v11m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <line x1="5" y1="19" x2="19" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <section class="secao" aria-label="Enviar arquivo">
+            <h2>Enviar arquivo</h2>
+            <input type="text" id="nomeUpload" placeholder="Nome do arquivo. Ex: nota.txt" autocomplete="off">
+            <textarea id="conteudoUpload" rows="4" placeholder="Conteúdo do arquivo"></textarea>
+            <button type="button" id="botaoEnviar">Enviar</button>
+        </section>
+
+        <section class="secao" aria-label="Arquivos salvos">
+            <h2>Arquivos salvos</h2>
+            <ul id="listaArquivos"></ul>
+            <p id="listaVazia">Nenhum arquivo carregado.</p>
+        </section>
+
+        <p id="mensagem" role="status"></p>
     </main>
 
     <script src="script.js"></script>
